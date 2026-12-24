@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * プリントパック公式の入稿ガイド（2026-11-24 に確かめた。Canva は 2026-12-23 に確かめ直した）。
+ * プリントパック公式の入稿ガイド（2026-11-24 に確かめた。Canva は 2026-12-23、Office は 12-24 に確かめ直した）。
  * 決まりが変わることがあるので、ページには「公式で確かめて」と書き、リンクを並べる。
  */
 const OFFICIAL = {
@@ -23,6 +23,7 @@ const OFFICIAL = {
   pdf3: 'https://www.printpac.co.jp/contents/pdf_creation/pdf3.html',
   canva: 'https://www.printpac.co.jp/contents/pdc/point_c_guide.html',
   draft: 'https://www.printpac.co.jp/contents/application/draft.html',
+  basic: 'https://www.printpac.co.jp/contents/pdc/point.html',
   canvaWin: 'https://www.printpac.co.jp/contents/pdc/point_c_guide_win.html',
 };
 
@@ -71,7 +72,7 @@ const FAQ = [
   },
   {
     q: 'Word や PowerPoint のファイルのまま入稿できますか？',
-    a: '2024年10月23日から、Office で作ったものは PDF 形式でだけ受け付けています。PDFに書き出してから入稿します。Word や PowerPoint には塗り足しを付ける機能が無いので、そこで止まる方が多いです。',
+    a: '2024年10月23日から、Office で作ったものは PDF 形式でだけ受け付けています。注文する大きさのまま作り、PDFに書き出してから入稿します。トンボと塗り足しは付けなくて大丈夫です。',
   },
   {
     q: '入稿したあと、データを直せますか？',
@@ -124,7 +125,7 @@ export default function PrintpacPage() {
           </p>
         </>
       }
-      updatedAt="2026年12月23日"
+      updatedAt="2026年12月24日"
     >
       <GuideSection id="canva" heading="Canva で作った方は、ここだけ先に">
         <p>
@@ -199,23 +200,29 @@ export default function PrintpacPage() {
 
       <GuideSection id="word" heading="Word・PowerPoint で作ったとき">
         <p>
-          2024年10月23日から、Office で作ったものは PDF でだけ受け付けています。PDFに書き出して入稿します。
+          トンボも塗り足しも要りません。仕上がりの大きさで入稿すると、プリントパックの側で自動で付きます。
+          上の「入稿の前に見る6つ」のうち、1（トンボ）と2（塗り足し）は当てはまりません。
         </p>
+        <ul className="space-y-2">
+          <li className="flex gap-2.5">
+            <Dot />
+            注文する大きさのまま作ります（A4なら A4 のまま）。塗り足しを足して大きくしないでください。
+          </li>
+          <li className="flex gap-2.5">
+            <Dot />
+            2024年10月23日から、Office で作ったものは PDF でだけ受け付けています。PDFに書き出して入稿します。
+          </li>
+          <li className="flex gap-2.5">
+            <Dot />
+            端まで色や写真がある場合は、PDFを拡大して、ふちに白いすき間が無いかを確かめます。
+          </li>
+          <li className="flex gap-2.5">
+            <Dot />
+            色は入稿のあと CMYK に変換されるので、画面で見た色と変わることがあります。
+          </li>
+        </ul>
         <p>
-          ただ、Word と PowerPoint には塗り足しを付ける機能がありません。背景に色や写真があるチラシは、ここで止まりやすいです。
-          仕上がりの大きさで画像に書き出してから、
-          <a href={internalHref('/print/')} className="font-bold text-ink underline underline-offset-4">
-            無料の塗り足しツール
-          </a>
-          で3mm足すと、塗り足し付きのPDFになります。
-        </p>
-        <p>
-          ただし、無料ツールのPDFにはトンボが付きません。プリントパックのPDF入稿ではトンボが要るので、
-          トンボまで付けたいときは
-          <a href={internalHref('/print/#start-heading')} className="font-bold text-ink underline underline-offset-4">
-            こちらで直します（{PRINT_HELP.bleedName}・1面{PRINT_HELP.bleedPrice}、トンボ込み）
-          </a>
-          。
+          <SourceLink href={OFFICIAL.basic} />
         </p>
       </GuideSection>
 
@@ -250,7 +257,7 @@ export default function PrintpacPage() {
           ))}
         </dl>
         <p className="text-sm leading-7 text-sumi-600">
-          このページは、{SITE.name}（{PRINT_HELP.name}）が、プリントパックの公式ガイド（2026年11月24日と12月23日に確認）をもとに書いています。
+          このページは、{SITE.name}（{PRINT_HELP.name}）が、プリントパックの公式ガイド（2026年11月24日と12月23・24日に確認）をもとに書いています。
         </p>
       </GuideSection>
 
