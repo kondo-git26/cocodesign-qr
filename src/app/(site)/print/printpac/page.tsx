@@ -3,9 +3,9 @@ import type { Metadata } from 'next';
 import { Dot, GuideSection, GuideShell } from '@/components/guide/GuideParts';
 import { absoluteUrl, internalHref, PRINT_HELP, SITE } from '@/lib/content/site';
 
-const TITLE = 'プリントパックにPDFで入稿するとき、止まりやすい6つのところ（Canva・Word も）';
+const TITLE = 'プリントパックのPDF入稿｜データ不備になりやすい6つ（Canva・Word）';
 const DESCRIPTION =
-  'プリントパックへのPDF入稿で「データ不備」になりやすいところ（トンボ・塗り足し3mm・アウトライン・解像度・RGB・文字の位置）を、公式の入稿ガイドをもとに初めての方向けにまとめました。Canva・Word で作ったデータの入稿、入稿の手順も。';
+  'Canvaはトリムマークと塗り足しにチェックを入れない、など作ったソフトでやり方が違います。プリントパックのPDF入稿で「データ不備」になりやすいところと入稿の流れを、公式ガイドをもとに初めての方向けにまとめました。';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * プリントパック公式の入稿ガイド（2026-11-24 に確かめた）。
+ * プリントパック公式の入稿ガイド（2026-11-24 に確かめた。Canva は 2026-12-23 に確かめ直した）。
  * 決まりが変わることがあるので、ページには「公式で確かめて」と書き、リンクを並べる。
  */
 const OFFICIAL = {
@@ -23,16 +23,17 @@ const OFFICIAL = {
   pdf3: 'https://www.printpac.co.jp/contents/pdf_creation/pdf3.html',
   canva: 'https://www.printpac.co.jp/contents/pdc/point_c_guide.html',
   draft: 'https://www.printpac.co.jp/contents/application/draft.html',
+  canvaWin: 'https://www.printpac.co.jp/contents/pdc/point_c_guide_win.html',
 };
 
 const CHECKS = [
   {
-    title: 'トンボ（トリムマーク）が付いていない',
+    title: 'トンボ（トリムマーク）が付いていない（Illustrator などで作る場合）',
     body: 'プリントパックの案内では、PDF入稿のデータトラブルの約6割がこれです。PDFに保存したら、Acrobat Reader で開いて、四すみにトンボが出ているかを確かめます。',
     src: OFFICIAL.pdfIndex,
   },
   {
-    title: '塗り足しが無い（仕上がりと同じ大きさで作った）',
+    title: '塗り足しが無い（Illustrator などで作る場合）',
     body: '色や写真は、仕上がりより上下左右3mm外まで伸ばします。A4のチラシをA4の大きさのまま作ると、入稿のやり直しになります。',
     src: OFFICIAL.pdf3,
     more: { href: internalHref('/print/nuritashi/'), label: '塗り足しとは（サイズ別の早見表）' },
@@ -123,8 +124,55 @@ export default function PrintpacPage() {
           </p>
         </>
       }
-      updatedAt="2026年11月24日"
+      updatedAt="2026年12月23日"
     >
+      <GuideSection id="canva" heading="Canva で作った方は、ここだけ先に">
+        <p>
+          Canva で作るときは、下の「入稿の前に見る6つ」のうち、1（トンボ）と2（塗り足し）は当てはまりません。
+        </p>
+        <ul className="space-y-2">
+          <li className="flex gap-2.5">
+            <Dot />
+            仕上がりの大きさで作ります（A4なら A4 のまま）。
+          </li>
+          <li className="flex gap-2.5">
+            <Dot />
+            ダウンロードは「PDF（印刷）」を選びます。「トリムマークと塗り足し」には、チェックを入れません。
+          </li>
+          <li className="flex gap-2.5">
+            <Dot />
+            Windows の方は、注文のときに「OfficePrintで変換」を選びます。
+          </li>
+          <li className="flex gap-2.5">
+            <Dot />
+            Mac の方は、Acrobat Pro で変換するか、「PDFのフラット化」にチェックを入れて保存します（フラット化は、文字がぼやけることがあります）。
+          </li>
+          <li className="flex gap-2.5">
+            <Dot />
+            文字や写真は、仕上がりの線から3mm以上内側に置きます。
+          </li>
+          <li className="flex gap-2.5">
+            <Dot />
+            絵文字は使わないように、と案内されています。
+          </li>
+          <li className="flex gap-2.5">
+            <Dot />
+            入稿はパソコンからです。スマホ・タブレットからはできません。
+          </li>
+        </ul>
+        <p>
+          くわしくは公式ガイドで確かめてください（
+          <a href={OFFICIAL.canva} target="_blank" rel="noopener noreferrer" className="font-bold text-ink underline underline-offset-4">
+            Mac の方
+          </a>
+          ・
+          <a href={OFFICIAL.canvaWin} target="_blank" rel="noopener noreferrer" className="font-bold text-ink underline underline-offset-4">
+            Windows の方
+          </a>
+          ）。
+        </p>
+      </GuideSection>
+
       <GuideSection id="checks" heading="入稿の前に見る6つ">
         <ol className="space-y-6">
           {CHECKS.map((item, index) => (
@@ -147,31 +195,6 @@ export default function PrintpacPage() {
             </li>
           ))}
         </ol>
-      </GuideSection>
-
-      <GuideSection id="canva" heading="Canva で作ったとき">
-        <p>
-          プリントパックには Canva 向けの公式の手順があります。書き出しは「PDF（印刷）」を選びます。
-          チェックを入れる・入れない項目が細かく決まっているので、
-          <a href={OFFICIAL.canva} target="_blank" rel="noopener noreferrer" className="font-bold text-ink underline underline-offset-4">
-            Canva 向けの公式ガイド
-          </a>
-          の画面のとおりに進めてください。
-        </p>
-        <ul className="space-y-2">
-          <li className="flex gap-2.5">
-            <Dot />
-            文字や写真は、仕上がりの線から3mm以上内側に置きます。
-          </li>
-          <li className="flex gap-2.5">
-            <Dot />
-            絵文字は使わないように、と案内されています。
-          </li>
-          <li className="flex gap-2.5">
-            <Dot />
-            入稿はパソコンからです。スマホ・タブレットからはできません。
-          </li>
-        </ul>
       </GuideSection>
 
       <GuideSection id="word" heading="Word・PowerPoint で作ったとき">
@@ -227,7 +250,7 @@ export default function PrintpacPage() {
           ))}
         </dl>
         <p className="text-sm leading-7 text-sumi-600">
-          このページは、{SITE.name}（{PRINT_HELP.name}）が、プリントパックの公式ガイド（2026年11月24日に確認）をもとに書いています。
+          このページは、{SITE.name}（{PRINT_HELP.name}）が、プリントパックの公式ガイド（2026年11月24日と12月23日に確認）をもとに書いています。
         </p>
       </GuideSection>
 
